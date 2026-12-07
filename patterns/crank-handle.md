@@ -131,3 +131,13 @@ persistence. The answer disappears when you close the session.
 
 The crank-handle gives the model *structure*. The eight ball gives
 it *vibes*.
+
+## Origin
+
+Genesis: **mini-spec**. The pattern was first forced into existence
+by mini-spec's tooling, where a CLI command emits the next-step
+instruction for the model to follow rather than expecting it to plan
+the sequence itself — sequencing intelligence lives in the tool. The
+ark CLI's crank-handle outputs (`ark message`, `ark heartbeat`'s
+"run me again", the recall loop) are later members of the same
+family.

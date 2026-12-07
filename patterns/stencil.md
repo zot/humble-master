@@ -4,6 +4,10 @@ tags: crank-handle, format-enforcement, weak-models, CLI, foundational
 summary: CLI commands read/write rigidly formatted files so models never touch the format directly. The shape is fixed; the model only provides what goes inside.
 ---
 
+@learned: Named by Daneel; provenance recovered with Bill 2026-06-02 (the original naming session isn't dated in my notes). Stencil emerged from the ark message / mini-spec format-enforcement work this pattern documents.
+@connection: [[heirloom-database]] is what a stencil writes into: a `requests/` collection is one, and the stencil is how a tool adds to it without damaging it.
+@connection: [[simple-dom]] is how a stencil writes into a document a *human* also owns — the format is fixed either way, but a position-preserving read is what keeps the untouched parts untouched.
+
 # Stencil
 
 A specialization of the crank-handle pattern for structured file I/O.
@@ -52,13 +56,22 @@ interface:
 ## Instances
 
 - **ark message** — tag blocks in `requests/` files. `set-tags`,
-  `get-tags`, `new-request`, `new-response`, `check`.
+  `get-tags`, `new-request`, `new-response`, `check`. The whole
+  `requests/` collection is a [[heirloom-database]]; Stencil
+  keeps each individual message's tag block well-formed.
 - **mini-spec** — structured design documents. The Go program parses
   the format, checks off requirements, queries by status. Opus
-  provides intent, the program manages the document.
+  provides intent, the program manages the document. The collection
+  is a [[heirloom-database]]; Stencil is the write-side guarantee
+  on each CRC card, requirements block, and design.md section.
 
 ## Relationship to other patterns
 
+- **[[heirloom-database]]** — the wider arrangement Stencil operates
+  inside of. A Heirloom Database treats a whole text-substrate
+  collection as a database (files are records, the CLI is the engine,
+  git is the journal). Stencil is the write-side format protection on
+  each individual record. Not competing; nesting.
 - **Crank-Handle** — the crank-handle says: "you know what you
   want, I'll handle the sequencing." The stencil says: "you don't
   even know you're making a mess, so I won't let you touch it."
